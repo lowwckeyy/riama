@@ -1,564 +1,387 @@
-
-<!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HEAR — Everyone Deserves to Be Heard</title>
+<title>HEAR — A Place to Be Heard</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
 <style>
 :root {
-  --purple: #8065a7;
-  --dark: #51416b;
-  --lavender: #f2edf8;
-  --cream: #fbf9f6;
-  --text: #37313f;
-  --muted: #8b8293;
-  --white: #ffffff;
-  --border: #ece6f1;
+  --paper: #f7f4ee;
+  --card: #fffdf8;
+  --ink: #28352e;
+  --muted: #747c72;
+  --green: #526b58;
+  --dark: #354c3c;
+  --sage: #e4e9df;
+  --clay: #b87960;
+  --line: #e8e3d9;
 }
+
 * { box-sizing: border-box; }
+
 body {
   margin: 0;
-  font-family: Inter, "Segoe UI", Arial, sans-serif;
-  background: var(--cream);
-  color: var(--text);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
 }
-button, input, textarea, select { font: inherit; }
-button { cursor: pointer; }
-nav {
-  height: 72px;
-  background: rgba(255,255,255,.94);
-  border-bottom: 1px solid var(--border);
+
+header {
+  max-width: 1100px;
+  margin: auto;
+  padding: 26px 24px;
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  padding: 0 7%;
-  position: sticky;
-  top: 0;
-  z-index: 10;
+  align-items: center;
 }
+
 .logo {
-  color: var(--purple);
-  font-size: 27px;
-  font-weight: 800;
-  letter-spacing: 2px;
-}
-.nav-links { display: flex; gap: 25px; align-items: center; }
-.nav-links a {
-  text-decoration: none;
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+  letter-spacing: 3px;
   color: var(--dark);
-  font-size: 14px;
-}
-.nav-links a:hover { color: var(--purple); }
-.nav-button {
-  background: var(--purple);
-  color: white !important;
-  padding: 10px 18px;
-  border-radius: 24px;
-}
-.hero {
-  padding: 75px 8% 65px;
-  background: linear-gradient(120deg,#f2edf8,#fbf4ee);
-  text-align: center;
-}
-.eyebrow {
-  color: var(--purple);
-  font-size: 12px;
-  letter-spacing: 2px;
   font-weight: 700;
 }
-.hero h1 {
+
+.tag {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.lang {
+  padding: 9px 15px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--card);
+  cursor: pointer;
+}
+
+main {
+  max-width: 1100px;
+  margin: 20px auto 70px;
+  padding: 0 24px;
+}
+
+.hero {
+  background: var(--sage);
+  border-radius: 26px;
+  padding: 55px;
+  display: grid;
+  grid-template-columns: 1.4fr .8fr;
+  gap: 30px;
+  align-items: center;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 11px;
+  color: var(--clay);
+  font-weight: 700;
+}
+
+h1 {
+  font: 600 clamp(38px, 5vw, 60px)/1.1 'Playfair Display', serif;
   color: var(--dark);
-  font-size: clamp(38px,6vw,62px);
-  line-height: 1.12;
-  margin: 18px 0;
+  margin: 15px 0;
 }
+
 .hero p {
-  color: #746a7c;
-  max-width: 560px;
-  margin: 0 auto;
+  max-width: 540px;
+  color: #58665b;
   line-height: 1.8;
-  font-size: 16px;
 }
-.primary {
-  background: var(--purple);
+
+.hero-art {
+  background: #d5dfd2;
+  border-radius: 50%;
+  width: 230px;
+  height: 230px;
+  margin: auto;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  color: var(--dark);
+  font: 600 25px 'Playfair Display', serif;
+}
+
+.btn {
+  display: inline-block;
+  background: var(--green);
   color: white;
   border: 0;
-  padding: 13px 24px;
-  border-radius: 28px;
-  margin-top: 25px;
-  font-weight: 600;
+  border-radius: 25px;
+  padding: 13px 22px;
+  font: 600 14px 'DM Sans', sans-serif;
+  cursor: pointer;
+  text-decoration: none;
 }
-.primary:hover { background: var(--dark); }
-main {
-  max-width: 1120px;
-  margin: 48px auto;
-  padding: 0 22px;
+
+.section-head {
+  margin: 48px 0 18px;
 }
-.section-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: end;
-  gap: 15px;
-  margin-bottom: 23px;
+
+h2 {
+  font: 600 30px 'Playfair Display', serif;
+  color: var(--dark);
+  margin: 0;
 }
-h2 { color: var(--dark); margin: 0 0 7px; font-size: 26px; }
-.subheading { color: var(--muted); font-size: 14px; }
+
+.section-head p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
 .layout {
   display: grid;
-  grid-template-columns: minmax(0,1fr) 300px;
-  gap: 25px;
-  align-items: start;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
 }
-.panel, .story-card {
-  background: white;
-  border: 1px solid var(--border);
-  border-radius: 18px;
-  padding: 23px;
-  margin-bottom: 17px;
+
+.panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 25px;
 }
-.panel h3 { color: var(--dark); margin-top: 0; }
+
 label {
   display: block;
   font-size: 13px;
-  color: var(--dark);
-  font-weight: 650;
+  font-weight: 600;
   margin: 15px 0 7px;
 }
-input, textarea, select {
+
+input, select, textarea {
   width: 100%;
-  border: 1px solid var(--border);
-  background: #fdfcfe;
   padding: 12px 13px;
-  border-radius: 10px;
-  outline: none;
-  color: var(--text);
-}
-input:focus, textarea:focus, select:focus {
-  border-color: var(--purple);
-}
-textarea { resize: vertical; min-height: 125px; line-height: 1.6; }
-.hint { color: var(--muted); font-size: 12px; margin-top: 6px; }
-.choice {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  margin: 12px 0;
-  font-size: 13px;
-}
-.choice input { width: auto; accent-color: var(--purple); }
-.submit {
-  width: 100%;
-  border: 0;
-  padding: 13px;
+  border: 1px solid var(--line);
   border-radius: 11px;
-  color: white;
-  background: var(--purple);
-  font-weight: 650;
-  margin-top: 17px;
+  background: #fffefa;
+  font: 14px 'DM Sans', sans-serif;
+  color: var(--ink);
 }
-.submit:hover { background: var(--dark); }
-.filter-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 17px;
+
+textarea {
+  min-height: 145px;
+  resize: vertical;
+  line-height: 1.6;
 }
-.filter {
-  border: 1px solid var(--border);
-  background: white;
-  color: var(--dark);
-  border-radius: 25px;
-  padding: 8px 13px;
+
+.hint, .notice {
   font-size: 12px;
-}
-.filter.active, .filter:hover {
-  background: var(--lavender);
-  border-color: #c8b5df;
-  color: var(--purple);
-}
-.story-meta {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  color: var(--muted);
-  font-size: 11px;
-  margin-bottom: 15px;
-}
-.category {
-  display: inline-block;
-  color: var(--purple);
-  background: var(--lavender);
-  border-radius: 20px;
-  padding: 6px 10px;
-  font-size: 11px;
-}
-.story-card h3 {
-  color: var(--dark);
-  font-size: 18px;
-  margin: 13px 0 9px;
-}
-.story-card p {
-  font-size: 14px;
-  line-height: 1.75;
-  color: #696170;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-.story-actions {
-  border-top: 1px solid var(--border);
-  padding-top: 13px;
-  margin-top: 17px;
-  display: flex;
-  gap: 9px;
-  flex-wrap: wrap;
-}
-.react {
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  padding: 7px 11px;
-  background: white;
-  color: #756b7c;
-  font-size: 12px;
-}
-.react:hover { background: var(--lavender); color: var(--purple); }
-.side-box {
-  background: #f1ebf7;
-  border-radius: 16px;
-  padding: 20px;
-  margin-bottom: 16px;
-}
-.side-box h3 { color: var(--dark); margin-top: 0; font-size: 16px; }
-.side-box p { color: #746a7c; font-size: 13px; line-height: 1.7; }
-.side-box ul {
-  padding-left: 18px;
-  color: #746a7c;
-  font-size: 13px;
-  line-height: 2;
-}
-.empty {
-  background: white;
-  border: 1px dashed #d9cde5;
-  padding: 35px 20px;
-  border-radius: 15px;
-  text-align: center;
-  color: var(--muted);
-  font-size: 14px;
-}
-footer {
-  text-align: center;
-  padding: 35px 20px;
-  background: #f1ebf7;
-  color: #746a7c;
-  font-size: 13px;
-  line-height: 1.8;
-}
-.notice {
-  font-size: 11px;
   color: var(--muted);
   line-height: 1.6;
-  margin-top: 12px;
 }
+
+.story {
+  border-bottom: 1px solid var(--line);
+  padding: 17px 0;
+}
+
+.story h3 {
+  font: 600 19px 'Playfair Display', serif;
+  margin: 0 0 7px;
+}
+
+.story p {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #657066;
+}
+
+.meta {
+  font-size: 11px;
+  color: var(--clay);
+  font-weight: 600;
+}
+
+footer {
+  text-align: center;
+  padding: 28px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
 @media(max-width:760px) {
-  nav { padding: 0 5%; }
-  .nav-links { gap: 12px; }
-  .nav-links a { font-size: 12px; }
-  .layout { grid-template-columns: 1fr; }
-  .hero { padding: 58px 7%; }
-  main { margin-top: 35px; }
-  .section-heading { align-items: start; flex-direction: column; }
-}
-@media(max-width:430px) {
-  .nav-links a:first-child { display: none; }
-  .nav-button { padding: 9px 12px; }
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 35px 25px;
+  }
+  .hero-art {
+    width: 170px;
+    height: 170px;
+  }
+  .layout {
+    grid-template-columns: 1fr;
+  }
 }
 </style>
 </head>
 
 <body>
-<nav>
-  <div class="logo">HEAR.</div>
-  <div class="nav-links">
-    <a href="#stories">Stories</a>
-    <a href="#about">About</a>
-    <a class="nav-button" href="#share">Share a story</a>
-  </div>
-</nav>
 
-<header class="hero">
-  <div class="eyebrow">A SPACE TO BE YOURSELF</div>
-  <h1>Everyone deserves<br>to be heard.</h1>
-  <p>
-    Sometimes you don't need the perfect words.
-    You just need a place where you can express yourself
-    and feel that you're not alone.
-  </p>
-  <button class="primary" onclick="document.getElementById('share').scrollIntoView({behavior:'smooth'})">
-    Share your story →
-  </button>
+<header>
+  <div>
+    <div class="logo">HEAR</div>
+    <div class="tag">A place to be heard</div>
+  </div>
+  <button class="lang" id="langBtn">EN / ID</button>
 </header>
 
 <main>
-  <div class="section-heading">
-    <div>
-      <h2>Stories from the community</h2>
-      <div class="subheading">Real thoughts, shared experiences, and human connections.</div>
-    </div>
+
+<section class="hero">
+  <div>
+    <div class="eyebrow">Ruang untuk bercerita</div>
+    <h1>Your story deserves to be heard.</h1>
+    <p>
+      Tidak semua hal mudah diceritakan.
+      HEAR hadir sebagai ruang hangat untuk berbagi cerita,
+      tanpa takut dihakimi. Kamu boleh bercerita sebagai
+      anonim atau menggunakan nama samaran.
+    </p>
+    <a href="#share" class="btn">Mulai bercerita</a>
   </div>
 
-  <div class="layout">
-    <section id="stories">
-      <div class="filter-row" id="filters">
-        <button class="filter active" data-filter="All">All stories</button>
-        <button class="filter" data-filter="Career & Future">Career</button>
-        <button class="filter" data-filter="Relationships">Relationships</button>
-        <button class="filter" data-filter="Self-Discovery">Self-discovery</button>
-        <button class="filter" data-filter="Family & Personal Life">Family</button>
-        <button class="filter" data-filter="Academic Pressure">Academic</button>
-        <button class="filter" data-filter="Financial Matters">Finance</button>
-        <button class="filter" data-filter="Everyday Thoughts">Everyday</button>
-      </div>
-      <div id="feed"></div>
-    </section>
-
-    <aside>
-      <div class="panel" id="share">
-        <h3>Your story matters.</h3>
-        <div class="subheading">What's on your mind today?</div>
-
-        <form id="storyForm">
-          <label for="title">Give your story a title</label>
-          <input id="title" maxlength="90" placeholder="A little about what I'm feeling..." required>
-
-          <label for="category">Choose a category</label>
-          <select id="category" required>
-            <option value="">Select a topic</option>
-            <option>Career & Future</option>
-            <option>Family & Personal Life</option>
-            <option>Relationships</option>
-            <option>Self-Discovery</option>
-            <option>Academic Pressure</option>
-            <option>Financial Matters</option>
-            <option>Everyday Thoughts</option>
-          </select>
-
-          <label for="story">Your story</label>
-          <textarea id="story" maxlength="2000" placeholder="You can start wherever you feel comfortable..." required></textarea>
-          <div class="hint">Maximum 2,000 characters. Please avoid sharing identifying or sensitive personal details.</div>
-
-          <label>How would you like to share?</label>
-          <div class="choice">
-            <input type="radio" name="identity" value="anonymous" checked>
-            <span>Share anonymously</span>
-          </div>
-          <div class="choice">
-            <input type="radio" name="identity" value="profile">
-            <span>Use a display name</span>
-          </div>
-
-          <div id="nameField" style="display:none">
-            <label for="displayName">Your display name</label>
-            <input id="displayName" maxlength="30" placeholder="Choose a nickname">
-          </div>
-
-          <button class="submit" type="submit">Share my story ♡</button>
-        </form>
-        <div class="notice">
-          Prototype notice: stories are saved only in this browser.
-          This is not yet a private or moderated public platform.
-        </div>
-      </div>
-
-      <div class="side-box" id="about">
-        <h3>A gentle reminder ♡</h3>
-        <p>
-          You don't have to have everything figured out.
-          Your experiences matter, and it's okay to take your time.
-        </p>
-      </div>
-
-      <div class="side-box">
-        <h3>Our community values</h3>
-        <ul>
-          <li>Listen without judging.</li>
-          <li>Respect different experiences.</li>
-          <li>Be kind in every interaction.</li>
-          <li>Protect each other's privacy.</li>
-        </ul>
-      </div>
-    </aside>
+  <div class="hero-art">
+    You are<br>not alone.
   </div>
+</section>
+
+<div class="section-head" id="share">
+  <h2>Bagikan ceritamu</h2>
+  <p>Ceritakan apa yang sedang ingin kamu keluarkan.</p>
+</div>
+
+<section class="layout">
+
+<form class="panel" id="storyForm">
+
+  <div class="eyebrow">Your space, your pace</div>
+
+  <label>Judul cerita</label>
+  <input id="title" maxlength="90"
+    placeholder="Apa yang ingin kamu ceritakan?" required>
+
+  <label>Kategori</label>
+  <select id="category">
+    <option>Life</option>
+    <option>Relationship</option>
+    <option>Family</option>
+    <option>Friendship</option>
+    <option>Work & Study</option>
+    <option>Self-growth</option>
+    <option>Other</option>
+  </select>
+
+  <label>Nama tampilan</label>
+  <input id="author" maxlength="40"
+    placeholder="Anonymous">
+
+  <label>Ceritamu</label>
+  <textarea id="story" maxlength="2000"
+    placeholder="Mulai dari mana pun yang terasa nyaman..."
+    required></textarea>
+
+  <p class="hint">
+    Jangan sertakan alamat, nomor telepon,
+    atau informasi pribadi yang sensitif.
+  </p>
+
+  <button class="btn" type="submit">Kirim cerita</button>
+
+  <p class="notice" id="status">
+    Cerita tersimpan sementara di browser ini.
+  </p>
+
+</form>
+
+<div class="panel">
+  <div class="eyebrow">Community stories</div>
+  <h2 style="margin:8px 0">Cerita dari HEAR</h2>
+  <p class="hint">
+    Cerita dari komunitas HEAR.
+  </p>
+
+  <div id="stories">
+    <article class="story">
+      <div class="meta">LIFE · ANONYMOUS</div>
+      <h3>Pelan-pelan juga tidak apa-apa</h3>
+      <p>
+        Akhir-akhir ini aku belajar bahwa setiap orang
+        punya waktunya masing-masing. Mungkin hari ini
+        belum sampai, tapi bukan berarti aku gagal.
+      </p>
+    </article>
+  </div>
+</div>
+
+</section>
 </main>
 
 <footer>
-  <strong>HEAR.</strong><br>
-  Everyone deserves to be heard.<br>
-  A little space to share, connect, and feel less alone.
+  HEAR · Listen with kindness. Share with courage.
 </footer>
 
 <script>
-const initialStories = [
-  {
-    id: 1,
-    title: "I feel like everyone is moving forward, except me.",
-    category: "Career & Future",
-    body: "I just graduated, and sometimes I feel lost about what to do next. Everyone seems to have their own plans. I'm trying to find my way, but I don't know where to start. I hope I'm not the only one feeling this way.",
-    author: "Anonymous",
-    reactions: { heard: 4, relate: 3, thanks: 1 },
-    time: "Community example"
-  },
-  {
-    id: 2,
-    title: "Sometimes I just want someone to listen.",
-    category: "Relationships",
-    body: "I have friends, but I don't always feel comfortable sharing everything. Sometimes I don't need advice. I just want to talk without feeling like I'm being judged.",
-    author: "A little voice",
-    reactions: { heard: 5, relate: 4, thanks: 2 },
-    time: "Community example"
-  }
-];
+const form = document.getElementById("storyForm");
+const stories = document.getElementById("stories");
 
-let stories = [];
-let currentFilter = "All";
+let savedStories = JSON.parse(
+  localStorage.getItem("hearStories") || "[]"
+);
 
-try {
-  const saved = localStorage.getItem("hearStories");
-  stories = saved ? JSON.parse(saved) : initialStories;
-  if (!Array.isArray(stories)) stories = initialStories;
-} catch (error) {
-  stories = initialStories;
+function displayStory(item) {
+  const article = document.createElement("article");
+  article.className = "story";
+
+  const meta = document.createElement("div");
+  meta.className = "meta";
+  meta.textContent =
+    item.category + " · " + item.author;
+
+  const title = document.createElement("h3");
+  title.textContent = item.title;
+
+  const content = document.createElement("p");
+  content.textContent = item.story;
+
+  article.append(meta, title, content);
+  stories.prepend(article);
 }
 
-function saveStories() {
-  try {
-    localStorage.setItem("hearStories", JSON.stringify(stories));
-  } catch (error) {
-    alert("Unable to save in this browser. Please check your browser storage settings.");
-  }
-}
+savedStories.forEach(displayStory);
 
-function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g, char => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#039;"
-  })[char]);
-}
-
-function renderStories() {
-  const feed = document.getElementById("feed");
-  const visible = stories.filter(story =>
-    currentFilter === "All" || story.category === currentFilter
-  );
-
-  if (visible.length === 0) {
-    feed.innerHTML = '<div class="empty">No stories in this category yet. You can be the first to share. ♡</div>';
-    return;
-  }
-
-  feed.innerHTML = visible.slice().reverse().map(story => `
-    <article class="story-card">
-      <div class="story-meta">
-        <span>${escapeHTML(story.author)}</span>
-        <span>${escapeHTML(story.time)}</span>
-      </div>
-      <span class="category">${escapeHTML(story.category)}</span>
-      <h3>${escapeHTML(story.title)}</h3>
-      <p>${escapeHTML(story.body)}</p>
-      <div class="story-actions">
-        <button class="react" onclick="reactTo(${story.id},'heard')">
-          ♡ I hear you (${story.reactions.heard})
-        </button>
-        <button class="react" onclick="reactTo(${story.id},'relate')">
-          ♡ I relate (${story.reactions.relate})
-        </button>
-        <button class="react" onclick="reactTo(${story.id},'thanks')">
-          ♡ Thank you (${story.reactions.thanks})
-        </button>
-      </div>
-    </article>
-  `).join("");
-}
-
-function reactTo(id, type) {
-  const story = stories.find(item => item.id === id);
-  if (!story) return;
-
-  if (!story.reactions) {
-    story.reactions = { heard: 0, relate: 0, thanks: 0 };
-  }
-
-  story.reactions[type] = (story.reactions[type] || 0) + 1;
-  saveStories();
-  renderStories();
-}
-
-document.querySelectorAll('input[name="identity"]').forEach(input => {
-  input.addEventListener("change", () => {
-    document.getElementById("nameField").style.display =
-      document.querySelector('input[name="identity"]:checked').value === "profile"
-      ? "block" : "none";
-  });
-});
-
-document.getElementById("storyForm").addEventListener("submit", event => {
+form.addEventListener("submit", function(event) {
   event.preventDefault();
 
-  const title = document.getElementById("title").value.trim();
-  const category = document.getElementById("category").value;
-  const body = document.getElementById("story").value.trim();
-  const identity = document.querySelector('input[name="identity"]:checked').value;
-  const displayName = document.getElementById("displayName").value.trim();
-
-  if (!title || !category || !body) {
-    alert("Please complete all required fields.");
-    return;
-  }
-
-  if (identity === "profile" && !displayName) {
-    alert("Please enter a display name, or choose anonymous sharing.");
-    return;
-  }
-
-  const newStory = {
-    id: Date.now(),
-    title,
-    category,
-    body,
-    author: identity === "anonymous" ? "Anonymous" : displayName,
-    reactions: { heard: 0, relate: 0, thanks: 0 },
-    time: "Just now"
+  const item = {
+    title: document.getElementById("title").value.trim(),
+    category: document.getElementById("category").value,
+    author: document.getElementById("author").value.trim()
+      || "Anonymous",
+    story: document.getElementById("story").value.trim()
   };
 
-  stories.push(newStory);
-  saveStories();
+  if (!item.title || !item.story) return;
 
-  currentFilter = "All";
-  document.querySelectorAll(".filter").forEach(button => {
-    button.classList.toggle("active", button.dataset.filter === "All");
-  });
+  savedStories.unshift(item);
 
-  event.target.reset();
-  document.getElementById("nameField").style.display = "none";
-  renderStories();
+  localStorage.setItem(
+    "hearStories",
+    JSON.stringify(savedStories)
+  );
 
-  alert("Your story has been added to this browser's demo feed. Thank you for sharing. ♡");
-  document.getElementById("stories").scrollIntoView({ behavior: "smooth" });
+  displayStory(item);
+  form.reset();
+
+  document.getElementById("status").textContent =
+    "Cerita berhasil disimpan di browser ini.";
 });
-
-document.querySelectorAll(".filter").forEach(button => {
-  button.addEventListener("click", () => {
-    currentFilter = button.dataset.filter;
-    document.querySelectorAll(".filter").forEach(item =>
-      item.classList.toggle("active", item === button)
-    );
-    renderStories();
-  });
-});
-
-renderStories();
 </script>
+
 </body>
 </html>
